@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Капсула</title>
+<meta name="theme-color" content="#0D0F14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Капсула">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#0D0F14;--surface:#171A22;--tile:#20242E;--ink:#F2F3F7;--mute:#A0A6B5;--line:#2D3340;
+  --accent:#91A0FF;--on-accent:#101321;--danger:#FF8585;--ck1:#242936;--ck2:#1B1F29;
+  --display:"Unbounded","Onest",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:radial-gradient(ellipse at 50% -18%,rgba(116,132,255,.13),transparent 42%),var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;letter-spacing:-.01em;-webkit-text-size-adjust:100%}
+img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(26px + env(safe-area-inset-top,0px));padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}
+.mute{color:var(--mute)}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9CA7FF;font-weight:600;margin-bottom:7px}
+.title{font-family:var(--display);font-weight:700;font-size:clamp(25px,6vw,32px);line-height:1.15;letter-spacing:-.045em;margin:2px 0 0;text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;padding:4px 2px 2px}
+.banner{background:linear-gradient(120deg,rgba(145,160,255,.12),rgba(145,160,255,.035));border:1px solid rgba(145,160,255,.2);border-radius:16px;padding:13px 15px;font-size:13px;color:#C4C9DA;margin-bottom:14px}
+.h2{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.035em;margin:0;text-wrap:balance}
+
+.btn{min-height:48px;padding:0 18px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(180deg,#20242E,#191C24);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s ease,border-color .16s ease,filter .16s ease}
+.btn:active,.chip:active,.icon-btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#A1AEFF,#8192F5);color:#111525;border:0;box-shadow:0 7px 20px rgba(117,134,255,.18)}
+.btn.danger{color:#FF9696;border-color:rgba(255,133,133,.25)}
+.btn.danger-solid{background:#D85D68;border:0;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 150px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--tile);display:grid;place-items:center;flex:none}
+
+.chips{display:flex;gap:9px;overflow-x:auto;padding:3px 0 15px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #303644;background:#191C24;color:#C7CBD5;white-space:nowrap;font-size:14px;flex:none}
+.chip[aria-pressed="true"]{background:var(--accent);color:#111525;border-color:var(--accent);box-shadow:0 5px 16px rgba(145,160,255,.18)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid #2B303C;background:linear-gradient(180deg,#1B1F28,#151820);border-radius:19px;overflow:hidden;min-width:0;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .18s ease,border-color .18s ease}
+.card:active{transform:scale(.985)}
+.ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/4.7;min-height:0;overflow:hidden;padding:17px 12px 10px;background:radial-gradient(ellipse at 50% 45%,#303644 0%,#242936 56%,#1B1F28 100%)}
+.ph img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.32))}
+.nm{font-weight:600;font-size:14px;padding:11px 12px 0;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{padding:3px 12px 13px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9EA5B5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.empty{background:linear-gradient(145deg,#1B1F28,#151820);border:1px dashed #3A4150;border-radius:20px;padding:24px 19px;display:flex;flex-direction:column;gap:14px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--mute)}
+.steps li::marker{color:var(--accent);font-weight:600}
+
+.panel{background:linear-gradient(160deg,#1B1F28,#161920);border:1px solid #2D3340;border-radius:20px;padding:17px;margin-bottom:14px;display:flex;flex-direction:column;gap:13px;min-width:0;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#AEB5C5}
+.inp,.sel{width:100%;min-height:48px;padding:0 12px;border-radius:14px;border:1px solid #333A49;background:#11141B;color:#F2F3F7;font-size:16px}
+.inp:focus,.sel:focus{border-color:#8797FF;outline:2px solid rgba(135,151,255,.14)}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld span{font-size:12px;color:#A8AFBF;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:13px;color:#A4ABBA;margin:0}
+.tool-note{font-size:12px;color:#A4ABBA;line-height:1.4;margin:0}
+.err{color:var(--danger);margin:0;font-size:14px}
+
+.row-imgs{display:flex;gap:12px;overflow-x:auto;padding-bottom:2px}
+.mini{flex:0 0 96px;width:96px;display:flex;flex-direction:column;gap:4px;text-align:center;font-size:12px;min-width:0}
+.mini .pic{width:96px;height:118px;background:#222733;border:1px solid #303746;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px}
+.mini img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reason{margin:0}
+.oh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.anchor{display:flex;align-items:center;gap:10px;background:#222733;border:1px solid #303746;border-radius:14px;padding:6px 6px 6px 10px;font-size:14px}
+.anchor img{width:40px;height:40px;object-fit:contain;flex:none}
+.anchor span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shop-item{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.shop-item:first-child{border-top:0;padding-top:0}
+.shop-item b{font-weight:600}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(20,23,31,.94);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;justify-content:center;padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));box-shadow:0 -10px 35px rgba(0,0,0,.22)}
+.nav-in{display:flex;width:100%;max-width:640px;gap:7px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:55px;background:none;border:0;border-radius:15px;color:#9299AA;font-size:10px;font-weight:600;letter-spacing:.015em}
+.nav button[aria-current="page"]{background:rgba(145,160,255,.12);color:#AAB5FF}
+.nav button svg{width:22px;height:22px}
+.fab{position:fixed;z-index:21;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 21px;border-radius:17px;border:0;background:linear-gradient(135deg,#A1AEFF,#8192F5);color:#111525;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(115,132,255,.28)}
+
+.sheet-back{position:fixed;inset:0;z-index:50;background:rgba(3,5,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#171A22;border:1px solid #303644;border-bottom:0;width:100%;max-width:640px;max-height:94%;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px;padding-top:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet:before{content:"";display:block;width:38px;height:4px;border-radius:99px;background:#4A5060;align-self:center;margin:-9px 0 4px}
+.sh-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:180px;border:1.5px dashed #46506A;border-radius:19px;background:linear-gradient(145deg,#222733,#191D26);color:#E5E8F0;padding:16px;font-weight:600;cursor:pointer}
+.vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.stage{position:relative;border:1px solid #343B49;border-radius:18px;overflow:hidden;display:flex;justify-content:center;background-color:var(--ck1);background-image:conic-gradient(var(--ck2) 25%,var(--ck1) 0 50%,var(--ck2) 0 75%,var(--ck1) 0);background-size:16px 16px}
+.stage canvas{display:block;max-width:100%;max-height:50vh;width:auto;height:auto;touch-action:pan-y}
+.stage.draw canvas{touch-action:none;cursor:crosshair}
+.busy{position:absolute;inset:0;display:grid;place-items:center;background:var(--surface);opacity:.88;font-weight:600;text-align:center;padding:12px}
+.big{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:clamp(210px,38vh,340px);min-height:190px;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,#303644,#20242E 72%);border:1px solid #303746;border-radius:19px;padding:12px}
+.big img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.delete-confirm{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid rgba(255,133,133,.22);border-radius:17px;background:#241D23}
+.delete-confirm p{margin:0;color:var(--mute)}
+.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);background:#E9ECFF;color:#171A27;border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 16px;border-radius:15px;font-size:14px;text-align:center}
+@media(min-width:560px){.app{padding-left:22px;padding-right:22px}.grid{gap:15px}.panel{padding:20px}}
+@media(prefers-reduced-motion:no-preference){.card,.btn,.chip,.icon-btn{transition-duration:.16s}.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="eyebrow">Капсула</div>
+      <h1 class="title" id="pageTitle">Гардероб</h1>
+    </div>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+  <main id="view"></main>
+</div>
+
+<button class="fab" id="fab" data-act="add" aria-label="Добавить вещь">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  Добавить
+</button>
+
+<nav class="nav" aria-label="Разделы"><div class="nav-in">
+  <button data-act="tab" data-tab="wardrobe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V7a2 2 0 1 0-2-2"/><path d="M12 8l8.2 5.6a1 1 0 0 1-.6 1.8H4.4a1 1 0 0 1-.6-1.8L12 8z"/><path d="M5 18h14"/></svg>Гардероб</button>
+  <button data-act="tab" data-tab="stylist"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>Стилист</button>
+  <button data-act="tab" data-tab="outfits"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.2L7 20z"/></svg>Образы</button>
+</div></nav>
+
+<div class="sheet-back" id="sheetBack" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Окно"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const SRGB = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const c = i / 255;
+    SRGB[i] = c > .04045 ? Math.pow((c + .055) / 1.055, 2.4) : c / 12.92;
+  }
+  function toLab(data, n) {
+    const L = new Float32Array(n * 3);
+    const f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+    for (let i = 0, p = 0; i < n; i++, p += 4) {
+      const r = SRGB[data[p]], g = SRGB[data[p + 1]], b = SRGB[data[p + 2]];
+      const x = f((r * .4124 + g * .3576 + b * .1805) / .95047);
+      const y = f(r * .2126 + g * .7152 + b * .0722);
+      const z = f((r * .0193 + g * .1192 + b * .9505) / 1.08883);
+      L[i * 3] = 116 * y - 16;
+      L[i * 3 + 1] = 500 * (x - y);
+      L[i * 3 + 2] = 200 * (y - z);
+    }
+    return L;
+  }
+  function bgModel(lab, w, h) {
+    const pts = [], band = 3;
+    const step = Math.max(1, Math.floor((2 * (w + h) * band) / 1500));
+    let k = 0;
+    const add = (x, y) => {
+      if ((k++) % step === 0) {
+        const i = (y * w + x) * 3;
+        pts.push([lab[i], lab[i + 1], lab[i + 2]]);
+      }
+    };
+    for (let y = 0; y < h; y++) {
+      if (y < band || y >= h - band) {
+        for (let x = 0; x < w; x++) add(x, y);
+      } else {
+        for (let x = 0; x < Math.min(band, w); x++) add(x, y);
+        for (let x = Math.max(band, w - band); x < w; x++) add(x, y);
+      }
+    }
+    const d2 = (a, b) => {
+      const u = a[0] - b[0], v = a[1] - b[1], t = a[2] - b[2];
+      return u * u + v * v + t * t;
+    };
+    let C = [pts[0]];
+    for (let c = 1; c < 3; c++) {
+      let best = pts[0], bd = -1;
+      for (const p of pts) {
+        let m = 1e9;
+        for (const q of C) m = Math.min(m, d2(p, q));
+        if (m > bd) { bd = m; best = p; }
+      }
+      C.push(best);
+    }
+    let counts = [0, 0, 0];
+    for (let it = 0; it < 6; it++) {
+      const S = C.map(() => [0, 0, 0, 0]);
+      for (const p of pts) {
+        let bi = 0, bd = 1e9;
+        for (let i = 0; i < C.length; i++) {
+          const d = d2(p, C[i]);
+          if (d < bd) { bd = d; bi = i; }
+        }
+        const s = S[bi];
+        s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++;
+      }
+      C = S.map((s, i) => s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : C[i]);
+      counts = S.map(s => s[3]);
+    }
+    const keep = C.filter((_, i) => counts[i] >= pts.length * .1);
+    return keep.length ? keep : [C[0]];
+  }
+  function bgDistances(lab, n, centers) {
+    const D = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let m = 1e9;
+      const a = lab[i * 3], b = lab[i * 3 + 1], c = lab[i * 3 + 2];
+      for (const q of centers) {
+        const u = a - q[0], v = b - q[1], t = c - q[2];
+        const d = u * u + v * v + t * t;
+        if (d < m) m = d;
+      }
+      D[i] = Math.sqrt(m);
+    }
+    return D;
+  }
+  function autoMask(lab, D, w, h, tol) {
+    const N = w * h, bg = new Uint8Array(N), q = new Int32Array(N);
+    let qh = 0, qt = 0;
+    const push = i => { bg[i] = 1; q[qt++] = i; };
+    for (let x = 0; x < w; x++) {
+      if (D[x] < tol && !bg[x]) push(x);
+      const j = (h - 1) * w + x;
+      if (D[j] < tol && !bg[j]) push(j);
+    }
+    for (let y = 0; y < h; y++) {
+      let i = y * w;
+      if (D[i] < tol && !bg[i]) push(i);
+      i = y * w + w - 1;
+      if (D[i] < tol && !bg[i]) push(i);
+    }
+    while (qh < qt) {
+      const i = q[qh++], x = i % w;
+      if (x > 0 && !bg[i - 1] && D[i - 1] < tol) push(i - 1);
+      if (x < w - 1 && !bg[i + 1] && D[i + 1] < tol) push(i + 1);
+      if (i >= w && !bg[i - w] && D[i - w] < tol) push(i - w);
+      if (i < N - w && !bg[i + w] && D[i + w] < tol) push(i + w);
+    }
+    const sureFg = tol * 2;
+    const bin = i => {
+      const l = Math.min(19, Math.max(0, (lab[i * 3] / 5) | 0));
+      const a = Math.min(9, Math.max(0, ((lab[i * 3 + 1] + 40) / 8) | 0));
+      const b = Math.min(9, Math.max(0, ((lab[i * 3 + 2] + 40) / 8) | 0));
+      return (l * 10 + a) * 10 + b;
+    };
+    const hf = new Float32Array(2000), hb = new Float32Array(2000);
+    let nf = 0, nb = 0;
+    for (let i = 0; i < N; i++) {
+      if (bg[i]) { hb[bin(i)]++; nb++; }
+      else if (D[i] > sureFg) { hf[bin(i)]++; nf++; }
+    }
+    const fg = new Uint8Array(N);
+    if (nf < 50 || nb < 50) {
+      for (let i = 0; i < N; i++) fg[i] = bg[i] ? 0 : 1;
+    } else {
+      const P = new Float32Array(N), P0 = new Float32Array(N), unc = new Uint8Array(N);
+      for (let i = 0; i < N; i++) {
+        if (bg[i]) P[i] = 0;
+        else if (D[i] > sureFg) P[i] = 1;
+        else {
+          const k = bin(i), pf = (hf[k] + .3) / (nf + 6), pb = (hb[k] + .3) / (nb + 6);
+          P0[i] = P[i] = pf / (pf + pb);
+          unc[i] = 1;
+        }
+      }
+      for (let it = 0; it < 5; it++) {
+        for (let i = 0; i < N; i++) {
+          if (!unc[i]) continue;
+          const x = i % w;
+          const m = ((x > 0 ? P[i - 1] : P[i]) + (x < w - 1 ? P[i + 1] : P[i]) + (i >= w ? P[i - w] : P[i]) + (i < N - w ? P[i + w] : P[i])) / 4;
+          P[i] = .5 * P0[i] + .5 * m;
+        }
+      }
+      for (let i = 0; i < N; i++) fg[i] = P[i] > .5 ? 1 : 0;
+    }
+    const comp = new Int32Array(N), sizes = [0];
+    let nc = 0;
+    for (let s = 0; s < N; s++) {
+      if (!fg[s] || comp[s]) continue;
+      nc++;
+      let head = 0, tail = 0, size = 0;
+      q[tail++] = s; comp[s] = nc;
+      while (head < tail) {
+        const i = q[head++]; size++;
+        const x = i % w;
+        if (x > 0 && fg[i - 1] && !comp[i - 1]) { comp[i - 1] = nc; q[tail++] = i - 1; }
+        if (x < w - 1 && fg[i + 1] && !comp[i + 1]) { comp[i + 1] = nc; q[tail++] = i + 1; }
+        if (i >= w && fg[i - w] && !comp[i - w]) { comp[i - w] = nc; q[tail++] = i - w; }
+        if (i < N - w && fg[i + w] && !comp[i + w]) { comp[i + w] = nc; q[tail++] = i + w; }
+      }
+      sizes.push(size);
+    }
+    let maxS = 0;
+    for (let i = 1; i < sizes.length; i++) if (sizes[i] > maxS) maxS = sizes[i];
+    const minS = Math.max(Math.min(60, Math.floor(N * .05)), maxS * .35);
+    const A = new Uint8ClampedArray(N);
+    for (let i = 0; i < N; i++) A[i] = (fg[i] && sizes[comp[i]] >= minS) ? 255 : 0;
+    return A;
+  }
+  function soften(A, w, h) {
+    const N = w * h, E = new Float32Array(N);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (!A[i]) continue;
+      if (x === 0 || y === 0 || x === w - 1 || y === h - 1 || !A[i - 1] || !A[i + 1] || !A[i - w] || !A[i + w]) continue;
+      E[i] = 255;
+    }
+    const T = new Float32Array(N), out = new Uint8ClampedArray(N);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      T[i] = ((x > 0 ? E[i - 1] : E[i]) + E[i] + (x < w - 1 ? E[i + 1] : E[i])) / 3;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      out[i] = ((y > 0 ? T[i - w] : T[i]) + T[i] + (y < h - 1 ? T[i + w] : T[i])) / 3;
+    }
+    return out;
+  }
+  function bbox(A, w, h, th) {
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (A[y * w + x] > th) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    return x1 < 0 ? null : { x0, y0, x1, y1 };
+  }
+
+  const CATS = ['Верх', 'Низ', 'Верхняя одежда', 'Обувь', 'Аксессуары'];
+  const SEASONS = ['Всесезонно', 'Лето', 'Демисезон', 'Зима'];
+  const OCC = ['Учёба', 'Прогулка', 'Свидание', 'Работа', 'Вечер'];
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const plural = (n, a) => { const m = n % 100, d = n % 10; return (m > 10 && m < 20) ? a[2] : d === 1 ? a[0] : (d > 1 && d < 5) ? a[1] : a[2]; };
+  const byId = id => st.items.find(i => i.id === id);
+  const src = i => i.localUrl || '';
+
+  const st = { tab: 'wardrobe', filter: null, items: [], outfits: [], loaded: false, occ: '', wx: '', anchor: null, result: null, busy: null, err: '', shop: null, shopErr: '', banner: '' };
+  let localDB = null, ed = null, toastT = 0;
+  let bgRemovePromise = null, transformersPromise = null, garmentClassifierPromise = null;
+
+  const GARMENT_LABELS = [
+    { prompt: 'a t-shirt', name: 'футболка', category: 'Верх' },
+    { prompt: 'a women blouse', name: 'блузка', category: 'Верх' },
+    { prompt: 'a button-up shirt', name: 'рубашка', category: 'Верх' },
+    { prompt: 'a knitted sweater or pullover', name: 'свитер', category: 'Верх' },
+    { prompt: 'a hooded sweatshirt or hoodie', name: 'худи', category: 'Верх' },
+    { prompt: 'a sleeveless top or camisole', name: 'топ', category: 'Верх' },
+    { prompt: 'a knitted cardigan', name: 'кардиган', category: 'Верх' },
+    { prompt: 'a tank top', name: 'майка', category: 'Верх' },
+    { prompt: 'a pair of denim jeans', name: 'джинсы', category: 'Низ' },
+    { prompt: 'a pair of trousers or pants', name: 'брюки', category: 'Низ' },
+    { prompt: 'a pair of leggings', name: 'легинсы', category: 'Низ' },
+    { prompt: 'a skirt', name: 'юбка', category: 'Низ' },
+    { prompt: 'a pair of denim jorts or shorts', name: 'шорты', category: 'Низ' },
+    { prompt: 'a long coat or overcoat', name: 'пальто', category: 'Верхняя одежда' },
+    { prompt: 'a casual jacket', name: 'куртка', category: 'Верхняя одежда' },
+    { prompt: 'a trench coat', name: 'тренч', category: 'Верхняя одежда' },
+    { prompt: 'a puffer down jacket', name: 'пуховик', category: 'Верхняя одежда' },
+    { prompt: 'a raincoat or windbreaker', name: 'дождевик', category: 'Верхняя одежда' },
+    { prompt: 'a blazer or suit jacket', name: 'пиджак', category: 'Верхняя одежда' },
+    { prompt: 'a pair of sneakers', name: 'кроссовки', category: 'Обувь' },
+    { prompt: 'a pair of boots', name: 'ботинки', category: 'Обувь' },
+    { prompt: 'a pair of sandals', name: 'сандалии', category: 'Обувь' },
+    { prompt: 'a pair of high heel shoes', name: 'туфли на каблуке', category: 'Обувь' },
+    { prompt: 'a pair of ballet flats or loafers', name: 'балетки', category: 'Обувь' },
+    { prompt: 'a handbag or purse', name: 'сумка', category: 'Аксессуары' },
+    { prompt: 'a backpack', name: 'рюкзак', category: 'Аксессуары' },
+    { prompt: 'a hat or cap', name: 'головной убор', category: 'Аксессуары' },
+    { prompt: 'a scarf', name: 'шарф', category: 'Аксессуары' },
+    { prompt: 'a belt', name: 'ремень', category: 'Аксессуары' },
+    { prompt: 'jewelry, necklace or earrings', name: 'украшение', category: 'Аксессуары' },
+    { prompt: 'a pair of sunglasses', name: 'солнечные очки', category: 'Аксессуары' }
+  ];
+
+  function openLocalDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('capsula-pwa', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('docs')) db.createObjectStore('docs', { keyPath: 'id' });
+      };
+      req.onsuccess = () => { localDB = req.result; resolve(localDB); };
+      req.onerror = () => reject(req.error);
+    });
+  }
+  function localAll() {
+    return new Promise((resolve, reject) => {
+      const tx = localDB.transaction('docs');
+      const r = tx.objectStore('docs').getAll();
+      r.onsuccess = () => resolve(r.result || []);
+      r.onerror = () => reject(r.error);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  function localPut(doc) {
+    return new Promise((resolve, reject) => {
+      const tx = localDB.transaction('docs', 'readwrite');
+      const r = tx.objectStore('docs').put(doc);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || r.error);
+      tx.onabort = () => reject(tx.error || r.error);
+    });
+  }
+  function localDelete(id) {
+    return new Promise((resolve, reject) => {
+      const tx = localDB.transaction('docs', 'readwrite');
+      const r = tx.objectStore('docs').delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error || r.error);
+      tx.onabort = () => reject(tx.error || r.error);
+    });
+  }
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function setDocs(docs) {
+    st.items = docs.filter(d => d.kind === 'item').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    st.outfits = docs.filter(d => d.kind === 'outfit').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+  async function addDoc(obj) {
+    const o = Object.assign({ id: 'l' + Date.now() + Math.floor(Math.random() * 1000) }, obj);
+    if (localDB) await localPut(o);
+    (obj.kind === 'item' ? st.items : st.outfits).unshift(o);
+    render();
+  }
+  async function updDoc(id, patch) {
+    const o = st.items.find(i => i.id === id) || st.outfits.find(i => i.id === id);
+    if (o) {
+      Object.assign(o, patch);
+      if (localDB) await localPut(o);
+    }
+    render();
+  }
+  async function delDoc(id, kind) {
+    if (localDB) await localDelete(id);
+    if (kind === 'item') st.items = st.items.filter(i => i.id !== id);
+    else st.outfits = st.outfits.filter(o => o.id !== id);
+    render();
+  }
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+  function errCopy(e) {
+    if (e && (e.name === 'QuotaExceededError' || e.code === 'quota_exceeded')) {
+      return 'Хранилище заполнено. Удали несколько вещей и попробуй снова.';
+    }
+    return 'Не получилось. Попробуй ещё раз.';
+  }
+  function opts(list, cur) {
+    return list.map(o => `<option${o === cur ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  }
+  function confirmTap(btn, fn, label) {
+    if (btn.dataset.armed) { fn(); return; }
+    const old = btn.textContent;
+    btn.dataset.armed = '1';
+    btn.textContent = label || 'Точно удалить?';
+    setTimeout(() => {
+      delete btn.dataset.armed;
+      if (btn.isConnected) btn.textContent = old;
+    }, 3500);
+  }
+
+  function render() {
+    const n = st.items.length;
+    $('#eyebrow').textContent = 'Капсула · ' + n + ' ' + plural(n, ['вещь', 'вещи', 'вещей']);
+    $('#pageTitle').textContent = { wardrobe: 'Гардероб', stylist: 'Стилист', outfits: 'Образы' }[st.tab];
+    const b = $('#banner');
+    b.hidden = !st.banner;
+    b.textContent = st.banner;
+    document.querySelectorAll('.nav button').forEach(x => x.setAttribute('aria-current', x.dataset.tab === st.tab ? 'page' : 'false'));
+    $('#fab').hidden = st.tab !== 'wardrobe' || !st.items.length;
+    $('#view').innerHTML = st.tab === 'wardrobe' ? viewWardrobe() : st.tab === 'stylist' ? viewStylist() : viewOutfits();
+    if (st.tab === 'stylist') { renderResult(); renderShop(); }
+  }
+  const card = i => `<button class="card" data-act="item" data-id="${esc(i.id)}"><span class="ph"><img src="${esc(src(i))}" alt="" loading="lazy"></span><span class="nm">${esc(i.name)}</span><span class="meta">${esc(i.category)} · ${esc(i.season)}</span></button>`;
+  function viewWardrobe() {
+    if (!st.loaded) return '<p class="mute">Загружаю гардероб…</p>';
+    if (!st.items.length) return `<div class="empty"><h2 class="h2">Здесь появится твоя капсула</h2>
+      <ol class="steps"><li>Сфотографируй вещь на кровати, двери или полу. Лучше на однотонном фоне.</li><li>Фон вырежется сам, чувствительность и края можно подправить вручную.</li><li>Стилист соберёт образы и подскажет, что докупить.</li></ol>
+      <button class="btn primary" data-act="add">Добавить первую вещь</button></div>`;
+    const chip = (label, v) => `<button class="chip" data-act="filter" data-v="${esc(v || '')}" aria-pressed="${(st.filter || '') === (v || '')}">${esc(label)}</button>`;
+    const list = st.filter ? st.items.filter(i => i.category === st.filter) : st.items;
+    return `<div class="chips">${chip('Все', '')}${CATS.map(c => chip(c, c)).join('')}</div>` +
+      (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : '<p class="mute">В этой категории пока ничего нет.</p>');
+  }
+  function viewStylist() {
+    const a = st.anchor && byId(st.anchor);
+    return `<section class="panel">
+      <label class="lbl" for="occasion">Повод</label>
+      <input id="occasion" class="inp" value="${esc(st.occ)}" placeholder="Например, пары в колледже" autocomplete="off">
+      <div class="chips" style="padding-bottom:0">${OCC.map(o => `<button class="chip" data-act="occ" data-v="${o}" aria-pressed="${st.occ === o}">${o}</button>`).join('')}</div>
+      <label class="lbl" for="weather">Погода</label>
+      <input id="weather" class="inp" value="${esc(st.wx)}" placeholder="Например, +3 и дождь" autocomplete="off">
+      ${a ? `<div class="anchor"><img src="${esc(src(a))}" alt=""><span>Образ с вещью: ${esc(a.name)}</span><button class="icon-btn" data-act="anchor-clear" aria-label="Убрать вещь"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` : ''}
+      <button id="gen" class="btn primary block" data-act="gen">Подобрать образ</button>
+      <p class="hint">Подбор учитывает категории вещей, сочетаемость цветов, сезонность, погоду и повод. Всё вычисляется прямо на устройстве.</p>
+    </section>
+    <div id="result"></div>
+    <section class="panel">
+      <h2 class="h2">Чем дополнить гардероб</h2>
+      <p class="hint">Подсказки формируются по категориям, цветам и составу твоего гардероба.</p>
+      <button id="shopBtn" class="btn block" data-act="shop">Что докупить</button>
+      <div id="shop"></div>
+    </section>`;
+  }
+  const mini = i => `<div class="mini"><div class="pic"><img src="${esc(src(i))}" alt=""></div><span>${esc(i.name)}</span></div>`;
+  function renderResult() {
+    const el = $('#result'); if (!el) return;
+    if (st.busy === 'gen') { el.innerHTML = '<p class="mute">Подбираю образ…</p>'; return; }
+    if (st.err) { el.innerHTML = `<p class="err">${esc(st.err)}</p>`; return; }
+    const r = st.result; if (!r) { el.innerHTML = ''; return; }
+    if (!r.ids.length) {
+      el.innerHTML = `<section class="panel"><p class="reason">${esc(r.reason)}</p></section>`;
+      return;
+    }
+    el.innerHTML = `<section class="panel"><div class="eyebrow">Образ</div>
+      <div class="row-imgs">${r.ids.map(id => byId(id)).filter(Boolean).map(mini).join('')}</div>
+      <p class="reason">${esc(r.reason)}</p>
+      ${r.missing ? `<p class="reason"><b>Чем дополнить.</b> ${esc(r.missing)}</p>` : ''}
+      <div class="btnrow"><button class="btn primary" data-act="save-outfit"${r.saved ? ' disabled' : ''}>${r.saved ? 'Сохранён' : 'Сохранить образ'}</button><button class="btn" data-act="gen">Другой вариант</button></div></section>`;
+  }
+  function renderShop() {
+    const el = $('#shop'); if (!el) return;
+    if (st.shopErr) { el.innerHTML = `<p class="err">${esc(st.shopErr)}</p>`; return; }
+    if (!st.shop) { el.innerHTML = ''; return; }
+    el.innerHTML = st.shop.map(s => `<div class="shop-item"><b>${esc(s.name)}</b><span>${esc(s.why)}</span>${s.pairs && s.pairs.length ? `<span class="mute">Сочетается с: ${esc(s.pairs.join(', '))}</span>` : ''}</div>`).join('');
+  }
+  function viewOutfits() {
+    if (!st.outfits.length) return '<div class="empty"><h2 class="h2">Пока нет сохранённых образов</h2><p class="hint" style="margin:0">Подбери образ во вкладке «Стилист» и нажми «Сохранить образ».</p><button class="btn primary" data-act="tab" data-tab="stylist">Перейти к стилисту</button></div>';
+    return st.outfits.map(o => {
+      const d = o.createdAt ? new Date(o.createdAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '';
+      return `<article class="panel"><div class="oh"><div><div class="eyebrow">${esc(d)}</div><h2 class="h2">${esc(o.name)}</h2></div><button class="btn danger sm" data-act="del-outfit" data-id="${esc(o.id)}">Удалить</button></div>
+        <div class="row-imgs">${(o.itemIds || []).map(byId).filter(Boolean).map(mini).join('')}</div>${o.note ? `<p class="reason">${esc(o.note)}</p>` : ''}</article>`;
+    }).join('');
+  }
+
+  function openSheet(html) { $('#sheet').innerHTML = html; $('#sheetBack').hidden = false; $('#sheet').scrollTop = 0; }
+  function closeSheet() { if (ed && ed.t) clearTimeout(ed.t); $('#sheetBack').hidden = true; $('#sheet').innerHTML = ''; ed = null; }
+  const head = t => `<div class="sh-head"><h2 class="h2">${esc(t)}</h2><button class="icon-btn" data-act="close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  const form = v => `<div class="fld"><span>Название</span><input id="fName" class="inp" value="${esc(v.name)}" placeholder="Например, белая рубашка" autocomplete="off"></div>
+    <div class="fld"><span>Цвет</span><input id="fColor" class="inp" value="${esc(v.color)}" placeholder="Например, молочный" autocomplete="off"></div>
+    <div class="two"><div class="fld"><span>Категория</span><select id="fCat" class="sel">${opts(CATS, v.category)}</select></div><div class="fld"><span>Сезон</span><select id="fSeason" class="sel">${opts(SEASONS, v.season)}</select></div></div>`;
+  const readForm = () => ({ name: $('#fName').value.trim(), color: $('#fColor').value.trim(), category: $('#fCat').value, season: $('#fSeason').value });
+
+  function openAdd() {
+    ed = null;
+    openSheet(head('Новая вещь') + `
+      <div id="pickArea"><label class="drop" for="file"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h1.5l1.2-2h6.6l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Сфотографировать или выбрать фото<span class="hint" style="font-weight:400">Лучше всего на однотонном фоне: кровать, дверь, пол.</span></label>
+      <input id="file" class="vh" type="file" accept="image/*" multiple>
+      <button class="btn block" type="button" data-act="batch-pick">Выбрать сразу много вещей</button></div>
+      <div id="editArea" hidden>
+        <div class="stage" id="stage"><canvas id="cv"></canvas><div class="busy" id="busy" hidden>Вырезаю фон…</div></div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+          <label class="fld"><span>Чувствительность к фону <b id="tolV"></b></span><input type="range" id="tol" min="3" max="50" value="10"></label>
+          <div class="btnrow"><button class="chip" id="mErase" data-act="mode" data-m="erase" aria-pressed="false">Стереть кистью</button><button class="chip" id="mRestore" data-act="mode" data-m="restore" aria-pressed="false">Вернуть кистью</button></div>
+          <label class="fld"><span>Размер кисти</span><input type="range" id="brush" min="4" max="60" value="18"></label>
+          <p class="hint" id="cover"></p>
+          ${form({ name: '', color: '', category: CATS[0], season: SEASONS[0] })}
+          <button id="bgAgain" class="btn block" data-act="bg-again">Вырезать фон автоматически</button>
+          <button id="autoFill" class="btn block" data-act="auto-fill">Автозаполнить описание</button>
+          <p class="tool-note">Обработка фото выполняется прямо в браузере; при первом использовании нужен интернет для загрузки инструментов обработки.</p>
+          <button id="saveItem" class="btn primary block" data-act="save-item">Добавить в гардероб</button>
+        </div></div>`);
+    $('#file').addEventListener('change', e => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      if (files.length > 1) batchAddFiles(files);
+      else loadPhoto(files[0]);
+    });
+    $('#tol').addEventListener('input', () => {
+      $('#tolV').textContent = $('#tol').value;
+      if (!ed) return;
+      ed.manualTol = true;
+      clearTimeout(ed.t);
+      ed.t = setTimeout(() => runAuto(false), 120);
+    });
+    bindCanvas();
+  }
+
+  async function getBgRemover() {
+    if (!bgRemovePromise) bgRemovePromise = import('https://esm.sh/@imgly/background-removal@1.5.5')
+      .then(m => m.removeBackground)
+      .catch(e => { bgRemovePromise = null; throw e; });
+    return bgRemovePromise;
+  }
+  async function removeBgFromFile(file, onProgress) {
+    const removeBackground = await getBgRemover();
+    return await removeBackground(file, {
+      model: 'isnet',
+      output: { format: 'image/png', quality: 1 },
+      progress: (key, current, total) => {
+        if (onProgress && total) onProgress(Math.round(current / total * 100));
+      }
+    });
+  }
+  async function applyTransparentBlob(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      if (!ed) return;
+      const cv = $('#cv'), ctx = ed.ctx, w = ed.w, h = ed.h;
+      cv.width = w; cv.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(im, 0, 0, w, h);
+      const out = ctx.getImageData(0, 0, w, h), A = new Uint8Array(w * h);
+      for (let i = 0; i < A.length; i++) A[i] = out.data[i * 4 + 3];
+      ed.out = out; ed.A = A; ed.mode = null;
+      $('#mErase').setAttribute('aria-pressed', 'false');
+      $('#mRestore').setAttribute('aria-pressed', 'false');
+      $('#tol').disabled = false;
+      $('#tolV').textContent = $('#tol').value;
+      $('#busy').hidden = true;
+      $('#cover').textContent = 'Фон вырезан автоматически. Можно настроить чувствительность ползунком или поправить края кистью.';
+      $('#stage').classList.remove('draw');
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function runBgAgain() {
+    if (!ed || !ed.originalFile) return;
+    const file = ed.originalFile;
+    ed.manualTol = false;
+    $('#busy').hidden = false; $('#busy').textContent = 'Вырезаю фон…';
+    const b = $('#bgAgain'); if (b) b.disabled = true;
+    try {
+      const blob = await removeBgFromFile(file, p => {
+        const busy = $('#busy');
+        if (busy) busy.textContent = 'Вырезаю фон… ' + p + '%';
+      });
+      if (ed && ed.originalFile === file && !ed.manualTol) {
+        await applyTransparentBlob(blob);
+        toast('Фон вырезан');
+      }
+    } catch (e) {
+      if ($('#busy')) $('#busy').hidden = true;
+      toast('Не удалось выполнить автовырезку. Настрой фон ползунком чувствительности.');
+    } finally { if (b && b.isConnected) b.disabled = false; }
+  }
+  async function loadPhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      const sc = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * sc)), h = Math.max(1, Math.round(im.naturalHeight * sc));
+      $('#pickArea').hidden = true; $('#editArea').hidden = false;
+      const cv = $('#cv'); cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(im, 0, 0, w, h);
+      const out = ctx.getImageData(0, 0, w, h);
+      const origData = new Uint8ClampedArray(out.data);
+      const A = new Uint8Array(w * h); A.fill(255);
+      ed = { w, h, ctx, out, origData, A, mode: null, t: 0, originalFile: file, lab: null, D: null, manualTol: false };
+      $('#tol').disabled = false;
+      $('#tolV').textContent = $('#tol').value;
+      $('#busy').hidden = false; $('#busy').textContent = 'Подготавливаю фото…';
+      try {
+        const blob = await removeBgFromFile(file, p => {
+          const busy = $('#busy');
+          if (busy) busy.textContent = 'Вырезаю фон… ' + p + '%';
+        });
+        if (ed && ed.originalFile === file && !ed.manualTol) await applyTransparentBlob(blob);
+      } catch (e) {
+        if (!ed || ed.originalFile !== file || ed.manualTol) return;
+        runAuto(true);
+        toast('Включена настройка обрезки по чувствительности к фону.');
+      }
+    } catch (e) {
+      toast('Не удалось открыть фото. Попробуй JPG или PNG.');
+    } finally { URL.revokeObjectURL(url); }
+  }
+  function ensureBgDistances() {
+    if (!ed || !ed.origData) return;
+    if (!ed.lab) ed.lab = toLab(ed.origData, ed.w * ed.h);
+    if (!ed.D) ed.D = bgDistances(ed.lab, ed.w * ed.h, bgModel(ed.lab, ed.w, ed.h));
+  }
+  function runAuto(auto) {
+    if (!ed || !ed.origData) return;
+    $('#busy').hidden = false; $('#busy').textContent = 'Обновляю маску…';
+    setTimeout(() => {
+      if (!ed) return;
+      ensureBgDistances();
+      const { w, h, lab, D, out, origData } = ed, N = w * h;
+      let tol = +$('#tol').value, A, pct = 0;
+      for (let k = 0; k < 6; k++) {
+        A = soften(autoMask(lab, D, w, h, tol), w, h);
+        let on = 0; for (let i = 0; i < N; i++) if (A[i] > 127) on++;
+        pct = Math.round(on * 100 / N);
+        if (!auto) break;
+        if (pct < 5 && tol > 3) tol = Math.max(3, Math.round(tol / 1.6));
+        else if (pct > 92 && tol < 50) tol = Math.min(50, Math.round(tol * 1.6));
+        else break;
+      }
+      if (auto) { $('#tol').value = tol; $('#tolV').textContent = tol; }
+      ed.A = A;
+      const d = out.data;
+      for (let i = 0; i < N; i++) {
+        const p = i * 4;
+        d[p] = origData[p]; d[p + 1] = origData[p + 1]; d[p + 2] = origData[p + 2]; d[p + 3] = A[i];
+      }
+      ed.ctx.putImageData(out, 0, 0);
+      $('#busy').hidden = true;
+      $('#cover').textContent = pct < 5 ? 'Почти всё стёрлось. Уменьши чувствительность или верни вещь кистью.' : pct > 90 ? 'Фон почти не вырезался. Увеличь чувствительность или сотри фон кистью.' : 'Вещь занимает ' + pct + '% кадра. Чувствительность и края можно подправить.';
+    }, 16);
+  }
+  function bindCanvas() {
+    const cv = $('#cv'); let down = false, last = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener('pointerdown', e => {
+      if (!ed || !ed.A || !ed.mode) return;
+      ed.manualTol = true;
+      down = true; cv.setPointerCapture(e.pointerId); last = pt(e); stroke(last, last); e.preventDefault();
+    });
+    cv.addEventListener('pointermove', e => { if (!down) return; const p = pt(e); stroke(last, p); last = p; });
+    const up = () => { down = false; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  }
+  function stroke(a, b) {
+    const r = +$('#brush').value, { w, h, out, origData, A } = ed, d = out.data, erase = ed.mode === 'erase', val = erase ? 0 : 255;
+    const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (r / 3)));
+    let X0 = w, Y0 = h, X1 = 0, Y1 = 0;
+    for (let s = 0; s <= steps; s++) {
+      const cx = a[0] + (b[0] - a[0]) * s / steps, cy = a[1] + (b[1] - a[1]) * s / steps;
+      const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(w - 1, Math.ceil(cx + r)), y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(h - 1, Math.ceil(cy + r));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r) {
+          const i = y * w + x, p = i * 4;
+          A[i] = val;
+          if (!erase && origData) { d[p] = origData[p]; d[p + 1] = origData[p + 1]; d[p + 2] = origData[p + 2]; }
+          d[p + 3] = val;
+        }
+      }
+      X0 = Math.min(X0, x0); Y0 = Math.min(Y0, y0); X1 = Math.max(X1, x1); Y1 = Math.max(Y1, y1);
+    }
+    if (X1 >= X0 && Y1 >= Y0) ed.ctx.putImageData(out, 0, 0, X0, Y0, X1 - X0 + 1, Y1 - Y0 + 1);
+  }
+  function setMode(m) {
+    if (!ed) return;
+    ed.mode = ed.mode === m ? null : m;
+    $('#mErase').setAttribute('aria-pressed', ed.mode === 'erase');
+    $('#mRestore').setAttribute('aria-pressed', ed.mode === 'restore');
+    $('#stage').classList.toggle('draw', !!ed.mode);
+  }
+  function cutoutBlob(maxSide) {
+    const { w, h, A } = ed, box = bbox(A, w, h, 16);
+    if (!box) return Promise.resolve(null);
+    const pad = Math.round(Math.max(w, h) * .02);
+    const x0 = Math.max(0, box.x0 - pad), y0 = Math.max(0, box.y0 - pad), x1 = Math.min(w - 1, box.x1 + pad), y1 = Math.min(h - 1, box.y1 + pad);
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, sc = Math.min(1, maxSide / Math.max(bw, bh));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bw * sc)); c.height = Math.max(1, Math.round(bh * sc));
+    c.getContext('2d').drawImage($('#cv'), x0, y0, bw, bh, 0, 0, c.width, c.height);
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  async function cropTransparentBlob(blob, maxSide) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      const sc0 = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * sc0)), h = Math.max(1, Math.round(im.naturalHeight * sc0));
+      const c0 = document.createElement('canvas'); c0.width = w; c0.height = h;
+      const ctx0 = c0.getContext('2d', { willReadFrequently: true });
+      ctx0.drawImage(im, 0, 0, w, h);
+      const data = ctx0.getImageData(0, 0, w, h).data;
+      const A = new Uint8Array(w * h);
+      for (let i = 0; i < A.length; i++) A[i] = data[i * 4 + 3];
+      const box = bbox(A, w, h, 16);
+      if (!box) return blob;
+      const pad = Math.round(Math.max(w, h) * .02);
+      const x0 = Math.max(0, box.x0 - pad), y0 = Math.max(0, box.y0 - pad), x1 = Math.min(w - 1, box.x1 + pad), y1 = Math.min(h - 1, box.y1 + pad);
+      const bw = x1 - x0 + 1, bh = y1 - y0 + 1, sc = Math.min(1, maxSide / Math.max(bw, bh));
+      const c1 = document.createElement('canvas');
+      c1.width = Math.max(1, Math.round(bw * sc)); c1.height = Math.max(1, Math.round(bh * sc));
+      c1.getContext('2d').drawImage(c0, x0, y0, bw, bh, 0, 0, c1.width, c1.height);
+      return await new Promise(r => c1.toBlob(r, 'image/png')) || blob;
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function localCutoutFromFile(file, maxSide) {
+    const url = URL.createObjectURL(file);
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      const sc0 = Math.min(1, 1000 / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * sc0)), h = Math.max(1, Math.round(im.naturalHeight * sc0));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(im, 0, 0, w, h);
+      const out = ctx.getImageData(0, 0, w, h), lab = toLab(out.data, w * h), D = bgDistances(lab, w * h, bgModel(lab, w, h));
+      let tol = 10, A;
+      for (let k = 0; k < 5; k++) {
+        A = soften(autoMask(lab, D, w, h, tol), w, h);
+        let on = 0; for (let i = 0; i < w * h; i++) if (A[i] > 127) on++;
+        const pct = Math.round(on * 100 / (w * h));
+        if (pct < 5 && tol > 3) tol = Math.max(3, Math.round(tol / 1.6));
+        else if (pct > 92 && tol < 50) tol = Math.min(50, Math.round(tol * 1.6));
+        else break;
+      }
+      for (let i = 0; i < w * h; i++) out.data[i * 4 + 3] = A[i];
+      ctx.putImageData(out, 0, 0);
+      const box = bbox(A, w, h, 16);
+      if (!box) return await new Promise(r => c.toBlob(r, 'image/png'));
+      const pad = Math.round(Math.max(w, h) * .02);
+      const x0 = Math.max(0, box.x0 - pad), y0 = Math.max(0, box.y0 - pad), x1 = Math.min(w - 1, box.x1 + pad), y1 = Math.min(h - 1, box.y1 + pad);
+      const bw = x1 - x0 + 1, bh = y1 - y0 + 1, sc = Math.min(1, maxSide / Math.max(bw, bh));
+      const c1 = document.createElement('canvas');
+      c1.width = Math.max(1, Math.round(bw * sc)); c1.height = Math.max(1, Math.round(bh * sc));
+      c1.getContext('2d').drawImage(c, x0, y0, bw, bh, 0, 0, c1.width, c1.height);
+      return await new Promise(r => c1.toBlob(r, 'image/png'));
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  async function saveItem(btn) {
+    if (!ed || !ed.A) return;
+    btn.disabled = true; btn.textContent = 'Сохраняю…';
+    try {
+      const blob = await cutoutBlob(800);
+      if (!blob) { toast('Ничего не осталось. Верни часть вещи кистью.'); return; }
+      const f = readForm();
+      const meta = { kind: 'item', name: f.name || f.category, color: f.color, category: f.category, season: f.season, createdAt: Date.now(), localUrl: await blobToDataURL(blob) };
+      await addDoc(meta);
+      closeSheet();
+      toast('Вещь добавлена');
+    } catch (e) { toast(errCopy(e)); }
+    finally { if (btn.isConnected) { btn.disabled = false; btn.textContent = 'Добавить в гардероб'; } }
+  }
+
+  async function getTransformers() {
+    if (!transformersPromise) {
+      transformersPromise = import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js')
+        .then(m => {
+          m.env.allowLocalModels = false;
+          m.env.allowRemoteModels = true;
+          m.env.useBrowserCache = typeof caches !== 'undefined';
+          if (!self.crossOriginIsolated && m.env.backends && m.env.backends.onnx && m.env.backends.onnx.wasm) {
+            m.env.backends.onnx.wasm.numThreads = 1;
+          }
+          return m;
+        })
+        .catch(e => { transformersPromise = null; throw e; });
+    }
+    return transformersPromise;
+  }
+  async function getGarmentClassifier(onProgress) {
+    if (!garmentClassifierPromise) {
+      garmentClassifierPromise = getTransformers()
+        .then(m => m.pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch32', {
+          quantized: true,
+          progress_callback: info => { if (onProgress) onProgress(info); }
+        }))
+        .catch(e => { garmentClassifierPromise = null; throw e; });
+    }
+    return garmentClassifierPromise;
+  }
+  async function visionImageUrl(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+      const side = 448, pad = 28, maxDraw = side - pad * 2;
+      const scale = Math.min(maxDraw / Math.max(1, img.naturalWidth), maxDraw / Math.max(1, img.naturalHeight));
+      const dw = Math.max(1, Math.round(img.naturalWidth * scale));
+      const dh = Math.max(1, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = side; canvas.height = side;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, side, side);
+      ctx.drawImage(img, Math.round((side - dw) / 2), Math.round((side - dh) / 2), dw, dh);
+      return canvas.toDataURL('image/jpeg', .92);
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function classifyGarment(blob, onProgress) {
+    const classifier = await getGarmentClassifier(onProgress);
+    const url = await visionImageUrl(blob);
+    const candidates = GARMENT_LABELS.map(x => x.prompt);
+    const result = await classifier(url, candidates, { hypothesis_template: 'a studio photo of {} on a white background' });
+    if (!Array.isArray(result) || !result.length) throw new Error('No garment classification');
+    const best = result[0];
+    let idx = candidates.indexOf(best.label);
+    if (idx < 0) idx = candidates.findIndex(c => String(best.label || '').toLowerCase().includes(c.toLowerCase()));
+    if (idx < 0) throw new Error('Unknown garment label');
+    return { ...GARMENT_LABELS[idx], score: Number(best.score) || 0 };
+  }
+  function analyzeBlob(blob) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(blob), im = new Image();
+      im.onload = () => {
+        const sc = Math.min(1, 96 / Math.max(1, im.naturalWidth, im.naturalHeight));
+        const w = Math.max(1, Math.round(im.naturalWidth * sc)), h = Math.max(1, Math.round(im.naturalHeight * sc));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(im, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h).data, bins = {};
+        const A = new Uint8Array(w * h);
+        for (let i = 0; i < w * h; i++) {
+          const p = i * 4;
+          A[i] = d[p + 3];
+          if (d[p + 3] < 150) continue;
+          const r = d[p], g = d[p + 1], b = d[p + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), avg = (r + g + b) / 3;
+          let k;
+          if (mx - mn < 22) k = avg > 225 ? 'белый' : avg < 55 ? 'чёрный' : 'серый';
+          else if (r > g * 1.25 && r > b * 1.2) k = g > b * 1.15 ? 'оранжевый' : 'красный';
+          else if (g > r * 1.15 && g > b * 1.1) k = 'зелёный';
+          else if (b > r * 1.15 && b > g * 1.08) k = 'синий';
+          else if (r > 150 && g > 100 && b < 110) k = 'бежевый';
+          else k = 'коричневый';
+          bins[k] = (bins[k] || 0) + 1;
+        }
+        const color = Object.entries(bins).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+        const box = bbox(A, w, h, 127) || { x0: 0, y0: 0, x1: w - 1, y1: h - 1 };
+        const bw = box.x1 - box.x0 + 1, bh = box.y1 - box.y0 + 1, ar = bw / Math.max(1, bh);
+        const rowSpan = y => {
+          let lx = w, rx = -1;
+          for (let px = box.x0; px <= box.x1; px++) if (A[y * w + px] > 127) { if (px < lx) lx = px; if (px > rx) rx = px; }
+          if (rx < lx) return null;
+          let gap = 0, maxGap = 0;
+          const m0 = lx + Math.floor((rx - lx) * .3), m1 = lx + Math.ceil((rx - lx) * .7);
+          for (let px = m0; px <= m1; px++) {
+            if (A[y * w + px] <= 127) { gap++; if (gap > maxGap) maxGap = gap; }
+            else gap = 0;
+          }
+          return { width: rx - lx + 1, split: maxGap >= Math.max(2, Math.floor((rx - lx + 1) * .08)) };
+        };
+        let splitRows = 0, totalBot = 0, botW = 0, topW = 0, topN = 0;
+        const yTop0 = box.y0 + Math.floor(bh * .15), yTop1 = box.y0 + Math.floor(bh * .35);
+        const yBot0 = box.y0 + Math.floor(bh * .62), yBot1 = box.y0 + Math.floor(bh * .9);
+        for (let y = yTop0; y <= yTop1; y++) { const s = rowSpan(y); if (s) { topW += s.width; topN++; } }
+        for (let y = yBot0; y <= yBot1; y++) { const s = rowSpan(y); if (s) { botW += s.width; totalBot++; if (s.split) splitRows++; } }
+        const avgTop = topN ? topW / topN : bw, avgBot = totalBot ? botW / totalBot : bw;
+        let category = 'Верх', name = 'верх';
+        if (ar > 1.32) {
+          category = 'Обувь'; name = 'обувь';
+        } else if (totalBot >= 4 && splitRows / totalBot >= .4) {
+          category = 'Низ';
+          if (ar >= .72) name = 'шорты';
+          else name = color === 'синий' ? 'джинсы' : 'брюки';
+        } else if (avgBot > avgTop * 1.25 && ar < .95) {
+          category = 'Низ'; name = 'юбка';
+        } else if (ar < .58) {
+          category = 'Верхняя одежда'; name = 'пальто';
+        } else {
+          category = 'Верх'; name = ar > .85 ? 'футболка' : 'свитер';
+        }
+        URL.revokeObjectURL(url);
+        resolve({ color, category, name });
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); resolve({ color: '', category: 'Верх', name: 'верх' }); };
+      im.src = url;
+    });
+  }
+  async function describeBlob(blob) {
+    const info = await analyzeBlob(blob);
+    try {
+      const detected = await classifyGarment(blob);
+      return {
+        name: detected.name,
+        color: info.color,
+        category: detected.category,
+        season: detected.category === 'Верхняя одежда' ? 'Демисезон' : 'Всесезонно'
+      };
+    } catch (e) {
+      return {
+        name: info.name,
+        color: info.color,
+        category: info.category,
+        season: 'Всесезонно'
+      };
+    }
+  }
+  async function batchAddFiles(files) {
+    const valid = files.filter(f => f.type && f.type.startsWith('image/'));
+    if (!valid.length) { toast('Выбери изображения в формате JPG, PNG или WebP.'); return; }
+    openSheet(head('Массовое добавление') + `<div class="panel"><p class="hint">Обработаю фотографии по очереди: вырежу фон, определю категорию и цвет, затем добавлю вещи в гардероб.</p><div class="busy" id="batchBusy" style="position:relative;min-height:58px;border-radius:12px">Подготовка…</div><p class="hint" id="batchStatus">0 из ${valid.length}</p><div class="stage" style="padding:12px"><div class="hint">Дождись завершения обработки.</div></div></div>`);
+    let done = 0, failed = 0;
+    const status = $('#batchStatus'), busy = $('#batchBusy');
+    for (let i = 0; i < valid.length; i++) {
+      if (!status.isConnected) return;
+      const file = valid[i];
+      if (busy) busy.textContent = `Обрабатываю ${i + 1} из ${valid.length}: ${file.name || 'фото'}`;
+      try {
+        let cutout;
+        try { cutout = await cropTransparentBlob(await removeBgFromFile(file), 800); }
+        catch (e) { cutout = await localCutoutFromFile(file, 800); }
+        if (!cutout) throw new Error('Cutout failed');
+        const meta = await describeBlob(cutout);
+        meta.localUrl = await blobToDataURL(cutout);
+        meta.kind = 'item';
+        meta.createdAt = Date.now() + i;
+        meta.name = meta.name || ('Вещь ' + (st.items.length + 1));
+        await addDoc(meta);
+        done++;
+      } catch (err) { failed++; }
+      if (!status.isConnected) return;
+      status.textContent = `Готово: ${done} из ${valid.length}. Ошибок: ${failed}.`;
+    }
+    if (!status.isConnected) return;
+    if (busy) busy.textContent = 'Обработка завершена';
+    status.textContent = `Добавлено ${done} из ${valid.length}. Ошибок: ${failed}.`;
+    const footer = document.createElement('button');
+    footer.className = 'btn primary block';
+    footer.textContent = 'Готово';
+    footer.addEventListener('click', () => { closeSheet(); render(); });
+    $('#sheet').appendChild(footer);
+    toast(done ? `Добавлено вещей: ${done}` : 'Не удалось обработать фотографии. Проверь интернет и попробуй снова.');
+  }
+
+  async function autoFill(btn) {
+    if (!ed) return;
+    btn.disabled = true; const old = btn.textContent; btn.textContent = 'Определяю тип вещи…';
+    let blob = null;
+    try {
+      blob = await cutoutBlob(640);
+      if (!blob) { toast('Сначала оставь вещь на фото.'); return; }
+      const info = await analyzeBlob(blob);
+      try {
+        const detected = await classifyGarment(blob, p => {
+          if (btn.isConnected && p && p.status === 'progress' && typeof p.progress === 'number') {
+            btn.textContent = `Загружаю распознавание… ${Math.round(p.progress)}%`;
+          }
+        });
+        if (!$('#fName')) return;
+        $('#fName').value = detected.name;
+        $('#fColor').value = info.color;
+        $('#fCat').value = detected.category;
+        $('#fSeason').value = detected.category === 'Верхняя одежда' ? 'Демисезон' : 'Всесезонно';
+        toast('Тип вещи и категория заполнены. При необходимости поправь вручную.');
+      } catch (e) {
+        if (!$('#fName')) return;
+        $('#fName').value = info.name;
+        $('#fColor').value = info.color;
+        $('#fCat').value = info.category;
+        $('#fSeason').value = 'Всесезонно';
+        toast('Тип определён по силуэту и цвету. Проверь категорию вручную.');
+      }
+    } finally { if (btn.isConnected) { btn.disabled = false; btn.textContent = old; } }
+  }
+
+  function openItem(id) {
+    const i = byId(id); if (!i) return;
+    openSheet(head(i.name) + `<div class="big"><img src="${esc(src(i))}" alt="${esc(i.name)}"></div>${form(i)}
+      <button class="btn primary block" data-act="save-edit" data-id="${esc(id)}">Сохранить</button>
+      <button class="btn block" data-act="with-item" data-id="${esc(id)}">Подобрать образ с этой вещью</button>
+      <button class="btn danger block" data-act="ask-del-item" data-id="${esc(id)}">Удалить вещь</button>`);
+  }
+  function askDeleteItem(id) {
+    const i = byId(id); if (!i) return;
+    openSheet(head('Удалить вещь?') + `<div class="delete-confirm"><strong>${esc(i.name || 'Эта вещь')}</strong><p>Вещь будет удалена из гардероба. Отменить это действие после удаления не получится.</p></div>
+      <button class="btn danger-solid block" data-act="confirm-del-item" data-id="${esc(id)}">Да, удалить вещь</button>
+      <button class="btn block" data-act="item" data-id="${esc(id)}">Нет, вернуться назад</button>`);
+  }
+
+  const normColor = value => String(value || '').toLowerCase().replace(/ё/g, 'е');
+  function colorFamily(value) {
+    const c = normColor(value);
+    if (/черн|бел|сер|беж|молоч|крем|айвор|хаки|деним|джинс/.test(c)) return 'neutral';
+    if (/красн|бордо|винн|розов|коралл/.test(c)) return 'red';
+    if (/син|голуб|бирюз|лазур/.test(c)) return 'blue';
+    if (/зелен|оливк|мят/.test(c)) return 'green';
+    if (/желт|горчиц|оранж|рыж/.test(c)) return 'yellow';
+    if (/фиолет|сирен|лаванд/.test(c)) return 'purple';
+    if (/корич|шоколад|карамел/.test(c)) return 'brown';
+    return 'unknown';
+  }
+  function colorScore(a, b) {
+    const x = colorFamily(a), y = colorFamily(b);
+    if (x === 'unknown' || y === 'unknown') return 1;
+    if (x === 'neutral' || y === 'neutral' || x === y) return 3;
+    const pairs = [['blue', 'brown'], ['blue', 'yellow'], ['green', 'brown'], ['green', 'yellow'], ['red', 'blue'], ['red', 'purple'], ['purple', 'yellow']];
+    return pairs.some(p => p.includes(x) && p.includes(y)) ? 2 : 0;
+  }
+  function seasonScore(item, cold, hot) {
+    const s = item.season || 'Всесезонно';
+    if (s === 'Всесезонно') return 2;
+    if (cold) return s === 'Зима' || s === 'Демисезон' ? 3 : 0;
+    if (hot) return s === 'Лето' ? 3 : s === 'Демисезон' ? 1 : 0;
+    return s === 'Демисезон' ? 3 : 1;
+  }
+  function parseWeather(wx) {
+    const tMatch = String(wx || '').match(/([+-]?\s*\d+)/);
+    const temp = tMatch ? parseInt(tMatch[1].replace(/\s+/g, ''), 10) : null;
+    const coldWords = /холод|зим|мороз|снег|дожд|ветер|прохлад|сыро|осен|пасмур/i.test(wx);
+    const hotWords = /жар|тепл|лето|зной|солн/i.test(wx);
+    const cold = (temp !== null && temp <= 12) || (coldWords && !(temp !== null && temp >= 20));
+    const freezing = (temp !== null && temp <= 4) || /зим|мороз|снег|холод/i.test(wx);
+    const hot = (temp !== null && temp >= 20) || (hotWords && !cold);
+    return { cold, freezing, hot };
+  }
+  function ruleBased() {
+    const byCat = c => st.items.filter(i => i.category === c);
+    const { cold, freezing, hot } = parseWeather(st.wx);
+    const occasion = normColor(st.occ);
+    const studyOrWork = /работ|учеб/.test(occasion);
+    const study = /учеб/.test(occasion);
+    const walk = /прогул/.test(occasion);
+    const evening = /свидан|вечер/.test(occasion);
+
+    const tops = byCat('Верх'), bottoms = byCat('Низ');
+    const shoes = byCat('Обувь'), coats = byCat('Верхняя одежда'), accessories = byCat('Аксессуары');
+    const anchor = st.anchor && byId(st.anchor);
+
+    const isBag = i => /рюкзак|сумк|шоппер|портфел|клатч/i.test(i.name || '');
+    const isWinterAcc = i => /шапк|головн|шарф|перчат|вареж/i.test(i.name || '');
+    const bags = accessories.filter(isBag);
+    const winterAccs = accessories.filter(isWinterAcc);
+    const otherAccs = accessories.filter(i => !isBag(i) && !isWinterAcc(i));
+
+    const bestForSlot = (list, cat) => {
+      if (anchor && anchor.category === cat) return [anchor];
+      if (!list.length) return [];
+      const maxS = Math.max(...list.map(i => seasonScore(i, cold, hot)));
+      const filtered = maxS > 0 ? list.filter(i => seasonScore(i, cold, hot) > 0) : list;
+      return filtered.slice(0, 6);
+    };
+
+    const shoeOpts = bestForSlot(shoes, 'Обувь');
+    const coatOpts = (cold || (anchor && anchor.category === 'Верхняя одежда')) ? bestForSlot(coats, 'Верхняя одежда') : [];
+    let bagOpts = [];
+    if (anchor && anchor.category === 'Аксессуары' && isBag(anchor)) bagOpts = [anchor];
+    else if (bags.length) bagOpts = bags.slice(0, 4);
+    else if (!studyOrWork && otherAccs.length) bagOpts = otherAccs.slice(0, 3);
+
+    const shoeChoices = shoeOpts.length ? shoeOpts : [null];
+    const coatChoices = coatOpts.length ? coatOpts : [null];
+    const bagChoices = bagOpts.length ? (studyOrWork ? bagOpts : [null, ...bagOpts]) : [null];
+    const winterChoice = (anchor && anchor.category === 'Аксессуары' && isWinterAcc(anchor))
+      ? anchor
+      : ((freezing && winterAccs.length) ? winterAccs.slice().sort((a, b) => seasonScore(b, cold, hot) - seasonScore(a, cold, hot))[0] : null);
+
+    let bases = [];
+    if (anchor && anchor.category === 'Верх') {
+      bottoms.slice(0, 8).forEach(b => bases.push([anchor, b]));
+    } else if (anchor && anchor.category === 'Низ') {
+      tops.slice(0, 8).forEach(t => bases.push([t, anchor]));
+    } else {
+      tops.slice(0, 8).forEach(t => bottoms.slice(0, 8).forEach(b => bases.push([t, b])));
+    }
+    if (!bases.length && anchor) bases.push([anchor]);
+    if (!bases.length) {
+      return { ids: [], reason: 'Пока недостаточно вещей для комплекта. Добавь верх и низ.', missing: '', saved: false };
+    }
+
+    const candidates = [];
+    for (const base of bases) {
+      for (const shoe of shoeChoices) {
+        for (const coat of coatChoices) {
+          for (const bag of bagChoices) {
+            const raw = [...base];
+            if (shoe) raw.push(shoe);
+            if (coat) raw.push(coat);
+            if (bag) raw.push(bag);
+            if (winterChoice) raw.push(winterChoice);
+            if (anchor && !raw.some(i => i.id === anchor.id)) raw.push(anchor);
+            const unique = [...new Map(raw.map(i => [i.id, i])).values()];
+
+            let seasonSum = 0;
+            for (const item of unique) seasonSum += seasonScore(item, cold, hot);
+            let colorSum = 0, pairs = 0;
+            for (let x = 0; x < unique.length; x++) {
+              for (let y = x + 1; y < unique.length; y++) {
+                colorSum += colorScore(unique[x].color, unique[y].color);
+                pairs++;
+              }
+            }
+            let score = (seasonSum / unique.length) + (pairs ? colorSum / pairs : 0);
+
+            if (study) {
+              if (unique.some(i => /рюкзак/i.test(i.name || ''))) score += 0.9;
+              else if (unique.some(i => /сумк|шоппер|портфел/i.test(i.name || ''))) score += 0.6;
+              if (unique.some(i => /кроссовк|ботинк/i.test(i.name || ''))) score += 0.3;
+            } else if (/работ/.test(occasion)) {
+              if (unique.some(i => /сумк|портфел/i.test(i.name || ''))) score += 0.8;
+              else if (unique.some(i => /рюкзак/i.test(i.name || ''))) score += 0.4;
+              if (unique.some(i => /пиджак|рубашк|блузк|брюк|пальто|тренч/i.test(i.name || ''))) score += 0.4;
+            } else if (walk) {
+              if (unique.some(i => /кроссовк|ботинк/i.test(i.name || ''))) score += 0.4;
+              if (unique.some(i => /рюкзак|сумк/i.test(i.name || ''))) score += 0.3;
+            } else if (evening) {
+              if (unique.some(i => /сумк|клатч|украшен/i.test(i.name || ''))) score += 0.5;
+              if (unique.some(i => /рюкзак/i.test(i.name || ''))) score -= 0.5;
+            }
+
+            candidates.push({ items: unique, score, key: unique.map(i => i.id).slice().sort().join(',') });
+          }
+        }
+      }
+    }
+
+    candidates.sort((a, b) => b.score - a.score);
+    const prevKey = st.result && st.result.ids.length ? st.result.ids.slice().sort().join(',') : '';
+    const dedup = [];
+    const seen = new Set();
+    for (const c of candidates) {
+      if (seen.has(c.key)) continue;
+      seen.add(c.key);
+      dedup.push(c);
+    }
+    const withoutPrev = dedup.length > 1 && prevKey ? dedup.filter(c => c.key !== prevKey) : dedup;
+    const poolBase = withoutPrev.length ? withoutPrev : dedup;
+    const topScore = poolBase[0].score;
+    const pool = poolBase.filter(c => c.score >= topScore - .35).slice(0, 6);
+    const chosen = pool[Math.floor(Math.random() * pool.length)].items;
+
+    const ids = chosen.map(i => i.id);
+    const notes = [];
+    if (chosen.some(i => i.category === 'Обувь')) notes.push('добавлена обувь');
+    if (chosen.some(i => i.category === 'Верхняя одежда')) notes.push('учтена прохладная погода');
+    if (chosen.some(i => isBag(i))) notes.push('добавлен рюкзак или сумка');
+    else if (chosen.some(i => i.category === 'Аксессуары')) notes.push('добавлены аксессуары');
+    if (chosen.length > 1) notes.push('цвета подобраны по базовым правилам сочетаемости');
+    if (st.occ) notes.push('учтён повод «' + st.occ + '»');
+    const gaps = ['Верх', 'Низ', 'Обувь', 'Верхняя одежда', 'Аксессуары'].filter(c => !st.items.some(i => i.category === c));
+    return {
+      ids,
+      reason: 'Комплект составлен по категориям, цветовой совместимости и сезону' + (notes.length ? ': ' + notes.join(', ') + '.' : '.'),
+      missing: gaps.length ? 'В гардеробе пока нет: ' + gaps.join(', ').toLowerCase() + '.' : '',
+      saved: false
+    };
+  }
+  function genOutfit() {
+    if (st.items.length < 2) { toast('Добавь хотя бы две вещи в гардероб'); return; }
+    st.busy = 'gen'; st.err = ''; renderResult();
+    const g = $('#gen'); if (g) g.disabled = true;
+    try { st.result = ruleBased(); }
+    catch (e) { st.result = null; st.err = 'Не удалось составить образ. Проверь категории вещей.'; }
+    st.busy = null; renderResult(); if (g) g.disabled = false;
+  }
+  function genShop() {
+    const has = c => st.items.some(i => i.category === c);
+    const ideas = [
+      ['Верх', 'Базовая футболка или рубашка', 'Поможет собирать больше комплектов с уже имеющимся низом.'],
+      ['Низ', 'Базовые джинсы или брюки', 'Подойдут к разным вариантам верха.'],
+      ['Обувь', 'Универсальная повседневная обувь', 'Завершит комплекты для прогулок и повседневных дел.'],
+      ['Верхняя одежда', 'Универсальная куртка или пальто', 'Позволит адаптировать комплекты к прохладной погоде.'],
+      ['Аксессуары', 'Сумка, рюкзак или ремень', 'Помогут разнообразить уже собранные комплекты.']
+    ];
+    st.shopErr = '';
+    st.shop = ideas.filter(x => !has(x[0])).slice(0, 4).map(x => ({
+      name: x[1],
+      why: x[2],
+      pairs: st.items.filter(i => ['Верх', 'Низ'].includes(i.category)).slice(0, 2).map(i => i.name)
+    }));
+    if (!st.shop.length) {
+      st.shop = [{ name: 'Новых категорий не не хватает', why: 'В гардеробе уже представлены все основные категории. Попробуй добавить вещи других цветов или сезонов.', pairs: [] }];
+    }
+    renderShop();
+  }
+
+  document.addEventListener('input', e => {
+    if (e.target.id === 'occasion') {
+      st.occ = e.target.value;
+      document.querySelectorAll('[data-act="occ"]').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === st.occ));
+    }
+    if (e.target.id === 'weather') st.wx = e.target.value;
+  });
+  document.addEventListener('click', e => {
+    if (e.target.id === 'sheetBack') { closeSheet(); return; }
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const act = el.dataset.act, id = el.dataset.id;
+    switch (act) {
+      case 'tab': st.tab = el.dataset.tab; render(); window.scrollTo(0, 0); break;
+      case 'filter': st.filter = el.dataset.v || null; render(); break;
+      case 'add': openAdd(); break;
+      case 'batch-pick': { const f = $('#file'); if (f) f.click(); break; }
+      case 'close': closeSheet(); break;
+      case 'item': openItem(id); break;
+      case 'mode': setMode(el.dataset.m); break;
+      case 'save-item': saveItem(el); break;
+      case 'bg-again': runBgAgain(); break;
+      case 'auto-fill': autoFill(el); break;
+      case 'save-edit': {
+        const f = readForm(); if (!f.name) f.name = f.category;
+        updDoc(id, f).then(() => { closeSheet(); toast('Сохранено'); }).catch(err => toast(errCopy(err)));
+        break;
+      }
+      case 'with-item': st.anchor = id; st.tab = 'stylist'; closeSheet(); render(); window.scrollTo(0, 0); break;
+      case 'ask-del-item': askDeleteItem(id); break;
+      case 'confirm-del-item': {
+        el.disabled = true; el.textContent = 'Удаляю…';
+        delDoc(id, 'item').then(() => {
+          if (st.anchor === id) st.anchor = null;
+          if (st.result && st.result.ids.includes(id)) st.result = null;
+          closeSheet(); render(); toast('Вещь удалена из гардероба');
+        }).catch(err => { el.disabled = false; el.textContent = 'Да, удалить вещь'; toast(errCopy(err)); });
+        break;
+      }
+      case 'occ':
+        st.occ = st.occ === el.dataset.v ? '' : el.dataset.v;
+        { const i = $('#occasion'); if (i) i.value = st.occ; }
+        document.querySelectorAll('[data-act="occ"]').forEach(c => c.setAttribute('aria-pressed', c.dataset.v === st.occ));
+        break;
+      case 'anchor-clear': st.anchor = null; render(); break;
+      case 'gen': genOutfit(); break;
+      case 'shop': genShop(); break;
+      case 'save-outfit': {
+        const r = st.result; if (!r || r.saved || !r.ids.length) break;
+        addDoc({ kind: 'outfit', name: st.occ || 'Образ', itemIds: r.ids, note: r.reason, createdAt: Date.now() })
+          .then(() => { r.saved = true; renderResult(); toast('Образ сохранён'); })
+          .catch(err => toast(errCopy(err)));
+        break;
+      }
+      case 'del-outfit': confirmTap(el, () => delDoc(id, 'outfit').catch(err => toast(errCopy(err)))); break;
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheetBack').hidden) closeSheet(); });
+
+  render();
+  (async function init() {
+    try {
+      await openLocalDB();
+      setDocs(await localAll());
+      st.loaded = true;
+      st.banner = 'Гардероб сохраняется на этом устройстве. Для синхронизации между устройствами понадобится отдельная облачная база.';
+      render();
+    } catch (e) {
+      st.loaded = true;
+      st.banner = 'Не удалось открыть локальное хранилище. Проверь, что браузер разрешает хранение данных.';
+      render();
+    }
+  })();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
